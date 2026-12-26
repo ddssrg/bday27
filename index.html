@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Sithmi ♡</title>
+
+<style>
+:root {
+  --bg:#241722;
+  --panel:#39283a;
+  --rose:#c18b9d;
+  --cream:#fff2e8;
+  --muted:#dfc4cf;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--cream);
+  font-family:Georgia,serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.page {
+  display:none;
+  width:100%;
+  max-width:490px;
+  min-height:520px;
+  padding:45px 28px;
+  background:var(--panel);
+  border:1px solid #805a70;
+  border-radius:22px;
+  box-shadow:0 20px 70px #100b16;
+  text-align:center;
+}
+
+.page.active {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  animation:enter .5s ease;
+}
+
+@keyframes enter {
+  from {opacity:0;transform:translateY(15px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.eyebrow {
+  color:var(--rose);
+  font-size:11px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:25px;
+}
+
+h1 {
+  font-size:clamp(29px,8vw,39px);
+  font-weight:normal;
+  line-height:1.35;
+  margin-bottom:18px;
+}
+
+p {
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.9;
+}
+
+.divider {
+  width:45px;
+  height:1px;
+  background:var(--rose);
+  margin:24px auto;
+}
+
+.heart {
+  color:var(--rose);
+  font-size:29px;
+  margin:14px 0;
+}
+
+.hint {
+  font-size:30px;
+  margin:18px 0;
+}
+
+input,textarea {
+  width:100%;
+  padding:15px;
+  margin-top:22px;
+  border:1px solid #98677e;
+  border-radius:10px;
+  outline:none;
+  background:#291b2b;
+  color:white;
+  font-family:Georgia,serif;
+  font-size:15px;
+}
+
+input {
+  text-align:center;
+  letter-spacing:2px;
+}
+
+textarea {
+  min-height:110px;
+  resize:vertical;
+  line-height:1.7;
+}
+
+input::placeholder,textarea::placeholder {
+  color:#b995a8;
+  letter-spacing:1px;
+}
+
+.buttons {
+  display:flex;
+  gap:12px;
+  margin-top:25px;
+}
+
+button {
+  flex:1;
+  padding:14px 10px;
+  border:0;
+  border-radius:9px;
+  background:var(--rose);
+  color:#281a27;
+  font-family:Georgia,serif;
+  font-size:13px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+button:hover {
+  background:#e0afbd;
+  transform:translateY(-2px);
+}
+
+button.secondary {
+  background:transparent;
+  border:1px solid #98677e;
+  color:var(--cream);
+}
+
+.feedback {
+  color:#e5b5c3;
+  min-height:23px;
+  font-size:13px;
+  margin-top:12px;
+}
+
+.note {
+  font-size:12px;
+  color:#c89cac;
+  margin-top:15px;
+}
+
+.footer {
+  color:#b995a8;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:30px;
+}
+
+.page-number {
+  color:#b995a8;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:22px;
+}
+
+.letter {
+  display:none;
+  text-align:left;
+  margin-top:25px;
+  padding:20px;
+  background:#2d202e;
+  border:1px solid #805a70;
+  border-radius:12px;
+}
+
+.letter p {
+  white-space:pre-line;
+}
+
+@media(max-width:400px) {
+  .page {padding:38px 20px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 01 : SECRET DOOR -->
+<section class="page active" id="p1">
+  <div class="eyebrow">A little something for you</div>
+  <h1>Some surprises<br>begin with a secret...</h1>
+  <div class="divider"></div>
+  <p>
+    This little place was made especially for you.
+    <br>But first, you'll need a secret key.
+  </p>
+  <input id="password" type="password"
+    placeholder="Enter your secret password">
+  <div class="feedback" id="passwordFeedback"></div>
+  <div class="buttons">
+    <button onclick="unlock()">OPEN THE DOOR ♡</button>
+  </div>
+  <div class="footer">JANUARY 08 · MADE WITH LOVE</div>
+</section>
+
+<!-- PAGE 02 : WELCOME -->
+<section class="page" id="p2">
+  <div class="eyebrow">The door is open</div>
+  <h1>Hey, Sithmi! ♡</h1>
+  <div class="heart">♥</div>
+  <p>
+    A little journey, a few surprises,
+    and a message from someone who cares about you.
+  </p>
+  <div class="divider"></div>
+  <p>Ready to begin?</p>
+  <div class="buttons">
+    <button class="secondary" onclick="go(1)">BACK</button>
+    <button onclick="go(3)">LET'S GO ♡</button>
+  </div>
+  <div class="page-number">02 / 08</div>
+</section>
+
+<!-- PAGE 03 : CHALLENGE 01 -->
+<section class="page" id="p3">
+  <div class="eyebrow">Challenge 01 · Secret word</div>
+  <h1>Find the little word ♡</h1>
+  <div class="divider"></div>
+  <p>
+    What is the one word that describes
+    our relationship?
+  </p>
+  <input id="answer1" placeholder="Type your answer">
+  <div class="feedback" id="feedback1"></div>
+  <div class="buttons">
+    <button class="secondary" onclick="go(2)">BACK</button>
+    <button onclick="check1()">SUBMIT ♡</button>
+  </div>
+  <div class="page-number">03 / 08</div>
+</section>
+
+<!-- PAGE 04 : CHALLENGE 02 -->
+<section class="page" id="p4">
+  <div class="eyebrow">Challenge 02 · A little message</div>
+  <h1>Something from your heart 💌</h1>
+  <div class="divider"></div>
+  <p>
+    Type anything you'd like to tell me here.
+    It doesn't have to be perfect.
+    Just write whatever comes to your mind. ❤️
+  </p>
+  <textarea id="answer2"
+    placeholder="Write your message here..."></textarea>
+  <p class="note">
+    Once you're done, send your answer to me
+    as a WhatsApp message too. ♡
+  </p>
+  <div class="buttons">
+    <button class="secondary" onclick="go(3)">BACK</button>
+    <button onclick="complete2()">NEXT ♡</button>
+  </div>
+  <div class="page-number">04 / 08</div>
+</section>
+
+<!-- PAGE 05 : CHALLENGE 03 -->
+<section class="page" id="p5">
+  <div class="eyebrow">Challenge 03 · Find the word</div>
+  <h1>What's my favourite word?</h1>
+  <div class="divider"></div>
+  <p>Here's a little hint for you...</p>
+  <div class="hint">🍒</div>
+  <input id="answer3" placeholder="Type the secret word">
+  <div class="feedback" id="feedback3"></div>
+  <div class="buttons">
+    <button class="secondary" onclick="go(4)">BACK</button>
+    <button onclick="check3()">SUBMIT ♡</button>
+  </div>
+  <div class="page-number">05 / 08</div>
+</section>
+
+<!-- PAGE 06 : CHALLENGE 04 -->
+<section class="page" id="p6">
+  <div class="eyebrow">Challenge 04 · A personal question</div>
+  <h1>One last question...</h1>
+  <div class="divider"></div>
+  <p>
+    What's the biggest insecurity you no longer
+    have because of me?
+  </p>
+  <textarea id="answer4"
+    placeholder="Take your time and write your answer..."></textarea>
+  <p class="note">
+    Just write what's on your mind. ♡
+  </p>
+  <div class="buttons">
+    <button class="secondary" onclick="go(5)">BACK</button>
+    <button onclick="complete4()">NEXT ♡</button>
+  </div>
+  <div class="page-number">06 / 08</div>
+</section>
+
+<!-- PAGE 07 : BIRTHDAY SURPRISE -->
+<section class="page" id="p7">
+  <div class="eyebrow">Your special day</div>
+  <h1>Cheers to 16, Sithmi! ❤️</h1>
+  <div class="heart">♥</div>
+  <p>
+    Happy birthday!
+    <br><br>
+    I hope this new chapter brings you
+    happiness, beautiful memories,
+    and everything you've been wishing for.
+  </p>
+  <div class="divider"></div>
+  <p>And now, one last little thing...</p>
+  <div class="buttons">
+    <button class="secondary" onclick="go(6)">BACK</button>
+    <button onclick="go(8)">OPEN YOUR LETTER ♡</button>
+  </div>
+  <div class="page-number">07 / 08</div>
+</section>
+
+<!-- PAGE 08 : PERSONAL LETTER -->
+<section class="page" id="p8">
+  <div class="eyebrow">A letter from Dimuth</div>
+  <h1>For you, Sithmi. ♡</h1>
+  <div class="divider"></div>
+  <p>
+    Some things are easier to write
+    when they come straight from the heart.
+  </p>
+  <div class="heart">💌</div>
+  <button onclick="showLetter()">READ MY LETTER ♡</button>
+
+  <div class="letter" id="letter">
+    <p>
+Cheers to 16! Happy birthday, sweetie! ❤️
+
+Thank you for staying with me all this time. I hope you'll continue to stay by my side in the years ahead. You're always invited into my life.
+
+Since the day we started our relationship, we've spent most of our time being apart from each other. We've had very few days when we could actually be together, but I still believe that your love hasn't faded.
+
+I just want to remind you that I didn't start this relationship as a way to escape my stress or as an option to make myself feel better. I genuinely wanted to be with you. That's something I'll always remember.
+
+I want both of us to become successful in life. That's a promise.
+
+Even though I can't be physically beside you and take care of you right now, I want you to know that I'll always be there to support you, care about you and stand by your side. And I hope I can continue doing that in the future too.
+
+Study well, stay safe and take good care of your health.
+
+You're my forever love. ❤️
+
+And one more thing, you're incredibly gorgeous and ridiculously cute. Never forget that!
+
+I might not be able to give you the physical letter, so I'm sharing everything here instead.
+
+Once again, happy 16th birthday, Sithmi!
+
+Love you loads. See you soon! ❤️
+    </p>
+
+    <p style="text-align:right;margin-top:20px;">
+      With love,<br>
+      Dimuth ❤️
+    </p>
+  </div>
+
+  <div class="buttons">
+    <button class="secondary" onclick="go(7)">BACK</button>
+  </div>
+  <div class="page-number">08 / 08</div>
+</section>
+
+<script>
+function go(number) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("p" + number).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function unlock() {
+  const value = document.getElementById("password").value;
+  const feedback = document.getElementById("passwordFeedback");
+
+  if(value === "ddssrg") {
+    go(2);
+  } else {
+    feedback.textContent = "That's not the right key. Try again ♡";
+  }
+}
+
+function check1() {
+  const answer = document.getElementById("answer1").value.trim().toLowerCase();
+
+  if(answer === "love") {
+    go(4);
+  } else {
+    document.getElementById("feedback1").textContent =
+      "Not quite! Try again ♡";
+  }
+}
+
+function complete2() {
+  go(5);
+}
+
+function check3() {
+  const answer = document.getElementById("answer3").value.trim().toLowerCase();
+
+  if(answer === "boobs") {
+    go(6);
+  } else {
+    document.getElementById("feedback3").textContent =
+      "Try again! You can do it ♡";
+  }
+}
+
+function complete4() {
+  go(7);
+}
+
+function showLetter() {
+  const letter = document.getElementById("letter");
+  letter.style.display = "block";
+  letter.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+document.getElementById("password").addEventListener("keydown",e=>{
+  if(e.key==="Enter") unlock();
+});
+
+document.getElementById("answer1").addEventListener("keydown",e=>{
+  if(e.key==="Enter") check1();
+});
+
+document.getElementById("answer3").addEventListener("keydown",e=>{
+  if(e.key==="Enter") check3();
+});
+</script>
+
+</body>
+</html>
